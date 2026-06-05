@@ -1,0 +1,69 @@
+<html>
+<body>
+<pre>
+<h1>礦ision Build Log</h1>
+<h2>Tool Versions:</h2>
+IDE-Version: μVision V5.14.1
+Copyright (C) 2015 ARM Ltd and ARM Germany GmbH. All rights reserved.
+License Information: 1 Pokking, 1, LIC=LSNXV-PKUTY-NNVAF-6XXWS-S64JE-MMQHZ
+ 
+Tool Versions:
+Toolchain:       MDK-ARM Standard  Version: 5.24.1
+Toolchain Path:  E:\keil5\ARM\ARMCC\Bin
+C Compiler:      Armcc.exe V5.06 update 7 (build 960)
+Assembler:       Armasm.exe V5.06 update 7 (build 960)
+Linker/Locator:  ArmLink.exe V5.06 update 7 (build 960)
+Library Manager: ArmAr.exe V5.06 update 7 (build 960)
+Hex Converter:   FromElf.exe V5.06 update 7 (build 960)
+CPU DLL:         SARMCM3.DLL V5.24.1
+Dialog DLL:      DCM.DLL V1.16.0.0
+Target DLL:      STLink\ST-LINKIII-KEIL_SWO.dll V3.0.1.0
+Dialog DLL:      TCM.DLL V1.32.0.0
+ 
+<h2>Project:</h2>
+d:\keilproject\sboqi_XIAO\毕设示波器最终\_04.uvprojx
+Project File Date:  06/04/2026
+
+<h2>Output:</h2>
+*** Using Compiler 'V5.06 update 5 (build 528)', folder: 'E:\keil5\ARM\ARMCC\Bin'
+Build target '_04 OS'
+compiling User.c...
+.\_03_Drive\User_DAC.h(25): warning:  #1295-D: Deprecated declaration User_DAC_Configure - give arg types
+  void User_DAC_Configure();
+_01_App\User.c(47): warning:  #177-D: variable "count"  was declared but never referenced
+        uint16_t count = 0;
+_01_App\User.c(123): warning:  #177-D: variable "count"  was declared but never referenced
+        uint8_t count;
+_01_App\User.c(166): warning:  #177-D: variable "count"  was declared but never referenced
+        uint8_t count;
+_01_App\User.c(210): warning:  #177-D: variable "count"  was declared but never referenced
+        uint8_t count;
+_01_App\User.c(350): warning:  #1035-D: single-precision operand implicitly converted to double-precision
+                        if(ADCData[i]>max*0.8)
+_01_App\User.c(356): warning:  #1035-D: single-precision operand implicitly converted to double-precision
+                max=(max/4095.0)*3.3;
+_01_App\User.c(357): warning:  #1035-D: single-precision operand implicitly converted to double-precision
+                min=(min/4095.0)*3.3;
+_01_App\User.c(373): warning:  #1035-D: single-precision operand implicitly converted to double-precision
+                        Show_Val(4,(high*1.0)/((high+low)*1.0),"%0.3f");                                        //最大值                
+_01_App\User.c(373): warning:  #1035-D: single-precision operand implicitly converted to double-precision
+                        Show_Val(4,(high*1.0)/((high+low)*1.0),"%0.3f");                                        //最大值                
+_01_App\User.c(460): warning:  #188-D: enumerated type mixed with another type
+                                setDDS(VVOL,(uint32_t)FREQ*2,50,waVE,SQUAREWAVE);
+_01_App\User.c(483): warning:  #188-D: enumerated type mixed with another type
+                                setDDS(VVOL,(uint32_t)FREQ*2,50,waVE,SQUAREWAVE);
+_01_App\User.c(444): warning:  #177-D: variable "Dutyy"  was declared but never referenced
+        float Dutyy=0,VVOL=2.0;
+_01_App\User.c: 13 warnings, 0 errors
+linking...
+Program Size: Code=35458 RO-data=42830 RW-data=172 ZI-data=1174460  
+".\Output\_04.axf" - 0 Error(s), 13 Warning(s).
+
+<h2>Collection of Component include folders:</h2>
+  d:\keilproject\sboqi_XIAO\毕设示波器最终\RTE
+  E:\keil5\ARM\PACK\Keil\STM32F4xx_DFP\1.0.8\Device\Include
+
+<h2>Collection of Component Files used:</h2>
+</pre>
+</body>
+</html>
