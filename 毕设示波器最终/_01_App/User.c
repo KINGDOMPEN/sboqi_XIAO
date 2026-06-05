@@ -380,7 +380,7 @@ void MenuHaddler_1()
 		if(AUto==1&&Fre<11000)			//小于15000hz可以保证采样率在1.3MHZ之下，超过频率需要减低采样率倍数，改显示步长
 		{
 			show_open=1;								//开启显示
-			My_Fs=(Fre*1.0)/3*128;
+			My_Fs=(Fre*1.0)/4*128;
 			ADC_TIM3_Init( My_Fs );
 			
 			buchang=1;
@@ -392,7 +392,7 @@ void MenuHaddler_1()
 		else if(AUto==1&&Fre>10000&&Fre<15000)
 		{
 			show_open=1;								//开启显示
-			My_Fs=(Fre*1.0)/3*256;
+			My_Fs=(Fre*1.0)/4*256;
 			ADC_TIM3_Init( My_Fs );
 			
 			buchang=1;									//改变显示 步长为原来的 四倍
@@ -404,7 +404,7 @@ void MenuHaddler_1()
 		else if(AUto==1&&Fre>15000&&Fre<60000)
 		{
 			show_open=1;								//开启显示
-			My_Fs=(Fre*1.0)/3*32;
+			My_Fs=(Fre*1.0)/4*32;
 			ADC_TIM3_Init( My_Fs );
 			
 			buchang=4;									//改变显示 步长为原来的 四倍
