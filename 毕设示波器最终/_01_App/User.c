@@ -228,10 +228,12 @@ void Change_Menu( uint8_t menu_sign )
 //			 OS_String_Show( 32 , 96 + 48 * 3 ,24 , 0 , "最大值：" );
 //			 OS_String_Show( 32 , 96 + 48 * 4 ,24 , 0 , "最小值：" );
 //			 OS_String_Show( 32 , 96 + 48 * 5 ,24 , 0 , "占空比：" );
+Disp_Main();
 	
 	Ps2KeyValue = KeyValue_Null;
 	MenuSign = menu_sign;
 }
+
 
 /* ***************************** Menu Handler Part     	 	 	*****************************
  * 菜单执行函数区
@@ -257,12 +259,12 @@ void MenuHaddler_1()
 		max=0;
 		high=0;
 		low=0;
+		FLAG=0;
 		
-		
-		if(Ps2KeyValue==KeyValue_0&&FLAG==1)					//画波形
-			FLAG=0;																			
-		else	if(Ps2KeyValue==KeyValue_0&&FLAG==0)		//画频谱
-			FLAG=1;
+		// if(Ps2KeyValue==KeyValue_0&&FLAG==1)					//画波形
+		// 	FLAG=0;																			
+		// else	if(Ps2KeyValue==KeyValue_0&&FLAG==0)		//画频谱
+		// 	FLAG=1;
 		
 		if(Ps2KeyValue==KeyValue_Minus&&stop==0)			//按下减号暂停
 			stop=1;
@@ -358,22 +360,22 @@ void MenuHaddler_1()
 		
 		
 		//数据都按细测的显示
-			OS_String_Show( 32 , 96 + 48 ,24 , 0 , "频率：" );
-			OS_String_Show( 32 , 96 + 48 * 2 ,24 , 0 ,"幅度：" );
-			OS_String_Show( 32 , 96 + 48 * 3 ,24 , 0 , "占空比：" );
-			OS_String_Show( 32 , 96 + 48 * 4 ,24 , 0 , "最大值：" );
-			OS_String_Show( 32 , 96 + 48 * 5 ,24 , 0 , "最小值：" );
+			OS_String_Show( 32 , 96 + 48*2 ,24 , 1 , "频率：" );
+			OS_String_Show( 32 , 96 + 48 * 3 ,24 , 1 ,"幅度：" );
+			OS_String_Show( 32 , 96 + 48 * 4 ,24 , 1 , "占空比：" );
+			OS_String_Show( 32 , 96 + 48 * 5 ,24 , 1 , "最大值：" );
+			OS_String_Show( 32 , 96 + 48 * 6 ,24 , 1 , "最小值：" );
 		
 		
 		if(stop==0)		//暂停下停止更新
 		{
-			Show_Val(2,Fre,"%0.3f");					//频率		
-			Show_Val(3,max-min,"%0.3f");			//
+			Show_Val(3,Fre,"%0.3f");					//频率		
+			Show_Val(4,max-min,"%0.3f");			//
 			//Show_Val(3,Vol1[INDEX],"%0.3f");			//可以用基波幅值，但相减更准
-			Show_Val(4,(high*1.0)/((high+low)*1.0),"%0.3f");					//最大值		
-			Show_Val(5,max,"%0.3f");					//最小值		
-			Show_Val(6,min,"%0.3f");					//峰峰值
-		}
+			Show_Val(5,(high*1.0)/((high+low)*1.0),"%0.3f");					//最大值		
+			Show_Val(6,max,"%0.3f");					//最小值		
+			Show_Val(7,min,"%0.3f");					//峰峰值
+		 }
 
 		
 		//AUTO按键实现
@@ -440,69 +442,265 @@ void MenuHaddler_1()
 // 菜单2执行函数 参数：无
 void MenuHaddler_2()
 {
-	float FREQ=0;
-	float Dutyy=0,VVOL=2.0;
-	uint8_t waVE=0;
-	Disp_Main1();
+	// float FREQ=0;
+	// float Dutyy=0,VVOL=2.0;
+	// uint8_t waVE=0;
+	// Disp_Main1();
+	// Ps2KeyValue = KeyValue_Null;
+	// while( Ps2KeyValue != KeyValue_Back )
+	// {
+		
+	// 	if(Ps2KeyValue==KeyValue_1)							//改变频率 按键1 
+	// 	{
+	// 		Ps2KeyValue = KeyValue_Null;
+	// 		while(Ps2KeyValue!=KeyValue_Enter)
+	// 			if(Ps2KeyValue==KeyValue_Ride)			//按下*号开始输入
+	// 				FREQ=PS2_ReadNum(1000);						//读取键盘
+			
+	// 			dacClose();
+	// 			dacInit();
+	// 			setDDS(VVOL,(uint32_t)FREQ*2,50,waVE,SQUAREWAVE);
+	// 			delay_ms(1);
+	// 			dacOpen();
+			
+	// 	}
+	// 	else if(Ps2KeyValue==KeyValue_2)				//改变输出幅值
+	// 	{
+	// 		Ps2KeyValue = KeyValue_Null;
+	// 		while(Ps2KeyValue!=KeyValue_Enter)
+	// 			if(Ps2KeyValue==KeyValue_Ride)
+	// 				VVOL=PS2_ReadNum(1000);			
+				
+	// 		f4_DA_Init((uint32_t)FREQ,90,VVOL);
+	// 	}
+	// 	else if(Ps2KeyValue==KeyValue_3)				//改变输出波形 0：正弦波 1：三角波 2：锯齿波 3：方波
+	// 	{
+	// 		Ps2KeyValue = KeyValue_Null;
+	// 		while(Ps2KeyValue!=KeyValue_Enter)
+	// 			if(Ps2KeyValue==KeyValue_Ride)
+	// 				waVE=PS2_ReadNum(1000);			
+				
+	// 			dacClose();
+	// 			dacInit();
+	// 			setDDS(VVOL,(uint32_t)FREQ*2,50,waVE,SQUAREWAVE);
+	// 			delay_ms(1);
+	// 			dacOpen();
+	// 	}
+		
+	// 	Ps2KeyValue = KeyValue_Null;
+		
+	// 	Show_Val(2,FREQ,"%0.3f");					//频率
+	// 	Show_Val(3,VVOL,"%0.3f");					//频率
+	// 	if(waVE==0)
+	// 		Show_Val(4,0,"正弦波");
+	// 	else if(waVE==1)
+	// 		Show_Val(4,0,"三角波");
+	// 	else if(waVE==2)
+	// 		Show_Val(4,0,"锯齿波");
+	// 	else if(waVE==3)
+	// 		Show_Val(4,0,"方波  ");
+		
+	// 	delay_ms(10);
+	// }
+	
+	// Change_Menu( 0 );
+	int i=0,Fre=0;
+	float	min=4096,max=0,high=0,low=0;
 	Ps2KeyValue = KeyValue_Null;
+
+		
+//	//显示数据函数
+//	Show_Val(1,1,"%0.3f");
+	
+	
+	
 	while( Ps2KeyValue != KeyValue_Back )
 	{
+		//重置
+		min=4096;		
+		max=0;
+		high=0;
+		low=0;
+		FLAG=1;
 		
-		if(Ps2KeyValue==KeyValue_1)							//改变频率 按键1 
-		{
-			Ps2KeyValue = KeyValue_Null;
-			while(Ps2KeyValue!=KeyValue_Enter)
-				if(Ps2KeyValue==KeyValue_Ride)			//按下*号开始输入
-					FREQ=PS2_ReadNum(1000);						//读取键盘
-			
-				dacClose();
-				dacInit();
-				setDDS(VVOL,(uint32_t)FREQ*2,50,waVE,SQUAREWAVE);
-				delay_ms(1);
-				dacOpen();
-			
-		}
-		else if(Ps2KeyValue==KeyValue_2)				//改变输出幅值
-		{
-			Ps2KeyValue = KeyValue_Null;
-			while(Ps2KeyValue!=KeyValue_Enter)
-				if(Ps2KeyValue==KeyValue_Ride)
-					VVOL=PS2_ReadNum(1000);			
-				
-			f4_DA_Init((uint32_t)FREQ,90,VVOL);
-		}
-		else if(Ps2KeyValue==KeyValue_3)				//改变输出波形 0：正弦波 1：三角波 2：锯齿波 3：方波
-		{
-			Ps2KeyValue = KeyValue_Null;
-			while(Ps2KeyValue!=KeyValue_Enter)
-				if(Ps2KeyValue==KeyValue_Ride)
-					waVE=PS2_ReadNum(1000);			
-				
-				dacClose();
-				dacInit();
-				setDDS(VVOL,(uint32_t)FREQ*2,50,waVE,SQUAREWAVE);
-				delay_ms(1);
-				dacOpen();
-		}
+		// if(Ps2KeyValue==KeyValue_0&&FLAG==1)					//画波形
+		// 	FLAG=0;																			
+		// else	if(Ps2KeyValue==KeyValue_0&&FLAG==0)		//画频谱
+		// 	FLAG=1;
+		
+		if(Ps2KeyValue==KeyValue_Minus&&stop==0)			//按下减号暂停
+			stop=1;
+		else if(Ps2KeyValue==KeyValue_Minus&&stop==1)	//按下减号恢复显示
+			stop=0;
+		
+		if(Ps2KeyValue==KeyValue_Add&&AUto==0)			//按下加号自动
+			AUto=1;
+		else if(Ps2KeyValue==KeyValue_Add&&AUto==1)	//按下恢复显示
+			AUto=0;
 		
 		Ps2KeyValue = KeyValue_Null;
 		
-		Show_Val(2,FREQ,"%0.3f");					//频率
-		Show_Val(3,VVOL,"%0.3f");					//频率
-		if(waVE==0)
-			Show_Val(4,0,"正弦波");
-		else if(waVE==1)
-			Show_Val(4,0,"三角波");
-		else if(waVE==2)
-			Show_Val(4,0,"锯齿波");
-		else if(waVE==3)
-			Show_Val(4,0,"方波  ");
+		
+		//默认关闭显示，选择哪段波形显示再到后面代码打开
+		show_open=0;
+		
+		// 初始化采样率为256kHz 采集1K-256K的频率
+		My_Fs=256000;
+		ADC_TIM3_Init( My_Fs );				
+
+		Get_ACVol(Vol1);
+		INDEX=Get_FreSpectrum(Vol1);	//FFT
+		Fre=My_Fs*1.0/256.0*INDEX;		//第一次粗测测得频率
+		
+		
+		if(AUto==0)		//非auto模式 画出细测波形
+			show_open=1;
+
+		//根据粗测调整采样率
+		if(Fre<=2000)
+		{
+			My_Fs=10000;
+			ADC_TIM3_Init( My_Fs );
+		}
+		else if(Fre>2000&&Fre<10000)
+		{
+			My_Fs=Fre*20;
+			ADC_TIM3_Init( My_Fs );
+		}
+		 else if(Fre>10000&&Fre<60000)
+		{
+			My_Fs=Fre*10;
+			ADC_TIM3_Init( My_Fs );	
+		}
+		else if(Fre>60000)
+		{
+			My_Fs=Fre*7;
+			ADC_TIM3_Init( My_Fs );	
+		}
+		
+		Get_ACVol(Vol1);
+		INDEX=Get_FreSpectrum(Vol1);	//FFT
+		Fre=My_Fs*1.0/256.0*INDEX;		//细测得频率
+
+		
+		//频率200以下单独设置采样
+		if(Fre<200)
+		{
+			show_open=0;								//关闭显示
+			My_Fs=512;
+			ADC_TIM3_Init( My_Fs );
+			
+			Get_ACVol(Vol1);
+			INDEX=Get_FreSpectrum(Vol1);
+			Fre=My_Fs*1.0/256.0*INDEX;		
+		}
+	
+		
+		//最大最小值
+		for(i=0;i<256;i++)
+		{
+			if(ADCData[i]<min)
+				min=ADCData[i];
+			else if(ADCData[i]>max)
+				max=ADCData[i];
+		}
+
+		//占空比，修改之后可以注释	
+		high=0;
+		low=0;	
+		
+		for(i=0;i<256;i++)
+		{
+			if(ADCData[i]>max*0.8)
+				high++;
+			else if(ADCData[i]<min+200)
+				low++;
+		}
+		
+		max=(max/4095.0)*3.3;
+		min=(min/4095.0)*3.3;
+		
+		
+		//数据都按细测的显示
+			OS_String_Show( 32 , 96 + 48*2 ,24 , 1 , "频率：" );
+			OS_String_Show( 32 , 96 + 48 * 3 ,24 , 1 ,"幅度：" );
+			OS_String_Show( 32 , 96 + 48 * 4 ,24 , 1 , "占空比：" );
+			OS_String_Show( 32 , 96 + 48 * 5 ,24 , 1 , "最大值：" );
+			OS_String_Show( 32 , 96 + 48 * 6 ,24 , 1 , "最小值：" );
+		
+		
+		if(stop==0)		//暂停下停止更新
+		{
+			Show_Val(3,Fre,"%0.3f");					//频率		
+			Show_Val(4,max-min,"%0.3f");			//
+			//Show_Val(3,Vol1[INDEX],"%0.3f");			//可以用基波幅值，但相减更准
+			Show_Val(5,(high*1.0)/((high+low)*1.0),"%0.3f");					//最大值		
+			Show_Val(6,max,"%0.3f");					//最小值		
+			Show_Val(7,min,"%0.3f");					//峰峰值
+		 }
+
+		
+		//AUTO按键实现
+		if(AUto==1&&Fre<11000)			//小于15000hz可以保证采样率在1.3MHZ之下，超过频率需要减低采样率倍数，改显示步长
+		{
+			show_open=1;								//开启显示
+			My_Fs=(Fre*1.0)/4*128;
+			ADC_TIM3_Init( My_Fs );
+			
+			buchang=1;
+			
+			Get_ACVol(Vol1);
+			INDEX=Get_FreSpectrum(Vol1);
+			Fre=My_Fs*1.0/256.0*INDEX;	
+		}
+		else if(AUto==1&&Fre>10000&&Fre<15000)
+		{
+			show_open=1;								//开启显示
+			My_Fs=(Fre*1.0)/4*256;
+			ADC_TIM3_Init( My_Fs );
+			
+			buchang=1;									//改变显示 步长为原来的 四倍
+			
+			Get_ACVol(Vol1);
+			INDEX=Get_FreSpectrum(Vol1);
+			Fre=My_Fs*1.0/256.0*INDEX;	
+		}
+		else if(AUto==1&&Fre>15000&&Fre<60000)
+		{
+			show_open=1;								//开启显示
+			My_Fs=(Fre*1.0)/4*32;
+			ADC_TIM3_Init( My_Fs );
+			
+			buchang=4;									//改变显示 步长为原来的 四倍
+			
+			Get_ACVol(Vol1);
+			INDEX=Get_FreSpectrum(Vol1);
+			Fre=My_Fs*1.0/256.0*INDEX;	
+		}
+		else if(AUto==1&&Fre>59000)
+		{
+			show_open=1;								//开启显示
+			My_Fs=1300000;							//采样率到最高
+			ADC_TIM3_Init( My_Fs );
+			
+			buchang=4;									//改变显示 步长为原来的 四倍
+			
+			Get_ACVol(Vol1);
+			INDEX=Get_FreSpectrum(Vol1);
+			Fre=My_Fs*1.0/256.0*INDEX;	
+		}
+		
+		if(AUto==0)
+			buchang=1;									//恢复正常步长
+
+
+		
 		
 		delay_ms(10);
 	}
-	
 	Change_Menu( 0 );
 }
+
 
 // 菜单3执行函数 参数：无
 void MenuHaddler_3()

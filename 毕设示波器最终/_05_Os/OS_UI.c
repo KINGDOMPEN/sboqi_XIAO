@@ -8,24 +8,24 @@
 *********************************************************************************************************
 */
 
-/* Í·ÎÄ¼ş°üº¬ ----------------------------------------------------------------*/
+/* å¤´æ–‡ä»¶åŒ…å« ----------------------------------------------------------------*/
 #include "OS_UI.h"
 
-/* Ë½ÓĞºê¶¨Òå ----------------------------------------------------------------*/
+/* ç§æœ‰å®å®šä¹‰ ----------------------------------------------------------------*/
 
-/* Ë½ÓĞ£¨¾²Ì¬£©º¯ÊıÉùÃ÷ -------------------------------------------------------*/
+/* ç§æœ‰ï¼ˆé™æ€ï¼‰å‡½æ•°å£°æ˜ -------------------------------------------------------*/
 void OS_Char_Show(u16 x, u16 y, u8 num, u8 size, u8 mode);
 
-/* È«¾Ö±äÁ¿¶¨Òå --------------------------------------------------------------*/
+/* å…¨å±€å˜é‡å®šä¹‰ --------------------------------------------------------------*/
 
-/* È«¾Ö±äÁ¿ÉùÃ÷ --------------------------------------------------------------*/
+/* å…¨å±€å˜é‡å£°æ˜ --------------------------------------------------------------*/
 
-/* È«¾Öº¯Êı±àĞ´ --------------------------------------------------------------*/
+/* å…¨å±€å‡½æ•°ç¼–å†™ --------------------------------------------------------------*/
 
-/*============================================= µ×²ã³ÌĞò²ã =========================================*/
+/*============================================= åº•å±‚ç¨‹åºå±‚ =========================================*/
 /** ----------------------------------------------------------------------------
     @FunctionName  : OS_LCD_Init()
-    @Description   : ³õÊ¼»¯º¯Êı
+    @Description   : åˆå§‹åŒ–å‡½æ•°
     @Data          : 2016/3/22
     @Explain
     -------------------------------------------------------------------------------
@@ -34,10 +34,10 @@ void OS_Char_Show(u16 x, u16 y, u8 num, u8 size, u8 mode);
 int OS_LCD_Init(void)
 {
 	TFT_LCD_Init();
-	LCD_Clear(Black);//ÇåÆÁ
+	LCD_Clear(Black);//æ¸…å±
 	if(font_init())
 	{
-		OS_String_Show(400, 200, 32, 1, "Font Error!!!"); //¼ì²é×Ö¿â
+		OS_String_Show(400, 200, 32, 1, "Font Error!!!"); //æ£€æŸ¥å­—åº“
 		return -1;
 	}
 	TextColor = White;
@@ -94,16 +94,16 @@ int OS_LCD_Clear(u16 color)
 
 /** ----------------------------------------------------------------------------
     @FunctionName  : OS_Point_Draw()
-    @Description   : »­µã
+    @Description   : ç”»ç‚¹
     @Data          : 2016/3/22
     @Explain
     -------------------------------------------------------------------------------
-    x,y:×ø±ê
-    POINT_COLOR:´ËµãµÄÑÕÉ«
+    x,y:åæ ‡
+    POINT_COLOR:æ­¤ç‚¹çš„é¢œè‰²
     ------------------------------------------------------------------------------*/
 int OS_Point_Draw(u16 x, u16 y, u16 color)
 {
-	LCD_SetCursor(x, y); //ÉèÖÃ¹â±êÎ»ÖÃ
+	LCD_SetCursor(x, y); //è®¾ç½®å…‰æ ‡ä½ç½®
 	LCD_WriteRAM_Prepare();
 	LCD_WriteRAM(color);
 	return 0;
@@ -111,33 +111,33 @@ int OS_Point_Draw(u16 x, u16 y, u16 color)
 
 /** ----------------------------------------------------------------------------
     @FunctionName  : OS_Char_Show()
-    @Description   : ´òÓ¡×Ö·û
+    @Description   : æ‰“å°å­—ç¬¦
     @Data          : 2016/7/14
     @Explain
     -------------------------------------------------------------------------------
-    ÔÚÖ¸¶¨Î»ÖÃÏÔÊ¾Ò»¸ö×Ö·û
-    x,y:ÆğÊ¼×ø±ê
-    num:ÒªÏÔÊ¾µÄ×Ö·û:" "--->"~"
-    size:×ÖÌå´óĞ¡ 16/24/32
-    mode:µş¼Ó·½Ê½(1)»¹ÊÇ·Çµş¼Ó·½Ê½(0)
+    åœ¨æŒ‡å®šä½ç½®æ˜¾ç¤ºä¸€ä¸ªå­—ç¬¦
+    x,y:èµ·å§‹åæ ‡
+    num:è¦æ˜¾ç¤ºçš„å­—ç¬¦:" "--->"~"
+    size:å­—ä½“å¤§å° 16/24/32
+    mode:å åŠ æ–¹å¼(1)è¿˜æ˜¯éå åŠ æ–¹å¼(0)
     ------------------------------------------------------------------------------*/
 void OS_Char_Show(u16 x, u16 y, u8 num, u8 size, u8 mode)
 {
 	u8 temp, t1, t;
 	u16 y0 = y;
-	u8 csize = (size / 8 + ((size % 8) ? 1 : 0)) * (size / 2);		//µÃµ½×ÖÌåÒ»¸ö×Ö·û¶ÔÓ¦µãÕó¼¯ËùÕ¼µÄ×Ö½ÚÊı
-	//ÉèÖÃ´°¿Ú
-	num = num - ' '; //µÃµ½Æ«ÒÆºóµÄÖµ
+	u8 csize = (size / 8 + ((size % 8) ? 1 : 0)) * (size / 2);		//å¾—åˆ°å­—ä½“ä¸€ä¸ªå­—ç¬¦å¯¹åº”ç‚¹é˜µé›†æ‰€å çš„å­—èŠ‚æ•°
+	//è®¾ç½®çª—å£
+	num = num - ' '; //å¾—åˆ°åç§»åçš„å€¼
 	for(t = 0; t < csize; t++)
 	{
 		if(size == 16)
-			temp = asc2_1608[num][t];	//µ÷ÓÃ1608×ÖÌå
+			temp = asc2_1608[num][t];	//è°ƒç”¨1608å­—ä½“
 		else if(size == 24)
-			temp = asc2_2412[num][t]; //µ÷ÓÃ2412×ÖÌå
+			temp = asc2_2412[num][t]; //è°ƒç”¨2412å­—ä½“
 		else if(size == 32)
-			temp = asc2_3216[num][t]; //µ÷ÓÃ3216×ÖÌå
+			temp = asc2_3216[num][t]; //è°ƒç”¨3216å­—ä½“
 		else
-			return;//Ã»ÓĞµÄ×Ö¿â
+			return;//æ²¡æœ‰çš„å­—åº“
 		for(t1 = 0; t1 < 8; t1++)
 		{
 			if(temp & 0x80)
@@ -147,13 +147,13 @@ void OS_Char_Show(u16 x, u16 y, u8 num, u8 size, u8 mode)
 			temp <<= 1;
 			y++;
 			if(y >= 480)
-				return;		//³¬ÇøÓòÁË
+				return;		//è¶…åŒºåŸŸäº†
 			if((y - y0) == size)
 			{
 				y = y0;
 				x++;
 				if(x >= 800)
-					return;	//³¬ÇøÓòÁË
+					return;	//è¶…åŒºåŸŸäº†
 				break;
 			}
 		}
@@ -162,32 +162,32 @@ void OS_Char_Show(u16 x, u16 y, u8 num, u8 size, u8 mode)
 
 /** ----------------------------------------------------------------------------
     @FunctionName  : OS_String_Show()
-    @Description   : ´òÓ¡¾ä×Ó
+    @Description   : æ‰“å°å¥å­
     @Data          : 2016/3/22
     @Explain
     -------------------------------------------------------------------------------
-    x,y ×ø±ê    *code Óï¾äÖ¸Õë   size ×ÖÌå´óĞ¡
+    x,y åæ ‡    *code è¯­å¥æŒ‡é’ˆ   size å­—ä½“å¤§å°
     ------------------------------------------------------------------------------*/
 void OS_HzMat_Get(char *code, uint8_t *mat, u8 size)
 {
 	uint8_t qh, ql;
 	uint8_t i;
 	uint32_t foffset;
-	u8 csize = (size / 8 + ((size % 8) ? 1 : 0)) * (size); //µÃµ½×ÖÌåÒ»¸ö×Ö·û¶ÔÓ¦µãÕó¼¯ËùÕ¼µÄ×Ö½ÚÊı
+	u8 csize = (size / 8 + ((size % 8) ? 1 : 0)) * (size); //å¾—åˆ°å­—ä½“ä¸€ä¸ªå­—ç¬¦å¯¹åº”ç‚¹é˜µé›†æ‰€å çš„å­—èŠ‚æ•°
 	qh = *code;
 	ql = *(++code);
-	if(qh < 0x81 || ql < 0x40 || ql == 0xff || qh == 0xff) //·Ç³£ÓÃºº×Ö
+	if(qh < 0x81 || ql < 0x40 || ql == 0xff || qh == 0xff) //éå¸¸ç”¨æ±‰å­—
 	{
 		for(i = 0; i < csize; i++)
-			*mat++ = 0x00; //Ìî³äÂú¸ñ
-		return; //½áÊø·ÃÎÊ
+			*mat++ = 0x00; //å¡«å……æ»¡æ ¼
+		return; //ç»“æŸè®¿é—®
 	}
 	if(ql < 0x7f)
-		ql -= 0x40; //×¢Òâ!
+		ql -= 0x40; //æ³¨æ„!
 	else
 		ql -= 0x41;
 	qh -= 0x81;
-	foffset = ((uint32_t)190 * qh + ql) * csize;	//µÃµ½×Ö¿âÖĞµÄ×Ö½ÚÆ«ÒÆÁ¿
+	foffset = ((uint32_t)190 * qh + ql) * csize;	//å¾—åˆ°å­—åº“ä¸­çš„å­—èŠ‚åç§»é‡
 	switch(size)
 	{
 		case 32:
@@ -205,24 +205,24 @@ void OS_HzMat_Get(char *code, uint8_t *mat, u8 size)
 
 /** ----------------------------------------------------------------------------
     @FunctionName  : OS_Font_Show()
-    @Description   : ´òÓ¡¾ä×Ó
+    @Description   : æ‰“å°å¥å­
     @Data          : 2016/3/22
     @Explain
     -------------------------------------------------------------------------------
-    x,y ×ø±ê    *str Óï¾äÖ¸Õë   size ×ÖÌå´óĞ¡
+    x,y åæ ‡    *str è¯­å¥æŒ‡é’ˆ   size å­—ä½“å¤§å°
     ------------------------------------------------------------------------------*/
 void OS_Font_Show(u16 x, u16 y, char *font, u8 size, u8 mode)
 {
 	u8 temp, t, t1;
 	u16 y0 = y;
 	u8 dzk[144];
-	u8 csize = (size / 8 + ((size % 8) ? 1 : 0)) * (size); //µÃµ½×ÖÌåÒ»¸ö×Ö·û¶ÔÓ¦µãÕó¼¯ËùÕ¼µÄ×Ö½ÚÊı
+	u8 csize = (size / 8 + ((size % 8) ? 1 : 0)) * (size); //å¾—åˆ°å­—ä½“ä¸€ä¸ªå­—ç¬¦å¯¹åº”ç‚¹é˜µé›†æ‰€å çš„å­—èŠ‚æ•°
 	if(size != 32 && size != 16 && size != 24)
-		return;	//²»Ö§³ÖµÄsize
-	OS_HzMat_Get(font, dzk, size);	//µÃµ½ÏàÓ¦´óĞ¡µÄµãÕóÊı¾İ
+		return;	//ä¸æ”¯æŒçš„size
+	OS_HzMat_Get(font, dzk, size);	//å¾—åˆ°ç›¸åº”å¤§å°çš„ç‚¹é˜µæ•°æ®
 	for(t = 0; t < csize; t++)
 	{
-		temp = dzk[t];			//µÃµ½µãÕóÊı¾İ
+		temp = dzk[t];			//å¾—åˆ°ç‚¹é˜µæ•°æ®
 		for(t1 = 0; t1 < 8; t1++)
 		{
 			if(temp & 0x80)
@@ -243,16 +243,16 @@ void OS_Font_Show(u16 x, u16 y, char *font, u8 size, u8 mode)
 
 
 
-/*============================================= Ó¦ÓÃ³ÌĞò²ã =========================================*/
+/*============================================= åº”ç”¨ç¨‹åºå±‚ =========================================*/
 /** ----------------------------------------------------------------------------
     @FunctionName  : OS_Line_Draw()
-    @Description   : »­Ïß
+    @Description   : ç”»çº¿
     @Data          : 2016/7/14
     @Explain
     -------------------------------------------------------------------------------
-    x1,y1	:Æğµã×ø±ê
-    x2,y2	:ÖÕµã×ø±ê
-    size	:ÏßÌõ¿í¶È
+    x1,y1	:èµ·ç‚¹åæ ‡
+    x2,y2	:ç»ˆç‚¹åæ ‡
+    size	:çº¿æ¡å®½åº¦
     ------------------------------------------------------------------------------*/
 int OS_Line_Draw(u16 x1, u16 y1, u16 x2, u16 y2, u16 color)
 {
@@ -261,14 +261,14 @@ int OS_Line_Draw(u16 x1, u16 y1, u16 x2, u16 y2, u16 color)
 	int incx, incy, uRow, uCol;
 	if(x1 == x2 && y1 == y2)
 		x1 = x2 + 1;
-	delta_x = x2 - x1; //¼ÆËã×ø±êÔöÁ¿
+	delta_x = x2 - x1; //è®¡ç®—åæ ‡å¢é‡
 	delta_y = y2 - y1;
 	uRow = x1;
 	uCol = y1;
 	if(delta_x > 0)
-		incx = 1; //ÉèÖÃµ¥²½·½Ïò
+		incx = 1; //è®¾ç½®å•æ­¥æ–¹å‘
 	else if(delta_x == 0)
-		incx = 0; //´¹Ö±Ïß
+		incx = 0; //å‚ç›´çº¿
 	else
 	{
 		incx = -1;
@@ -277,19 +277,19 @@ int OS_Line_Draw(u16 x1, u16 y1, u16 x2, u16 y2, u16 color)
 	if(delta_y > 0)
 		incy = 1;
 	else if(delta_y == 0)
-		incy = 0; //Ë®Æ½Ïß
+		incy = 0; //æ°´å¹³çº¿
 	else
 	{
 		incy = -1;
 		delta_y = -delta_y;
 	}
 	if( delta_x > delta_y)
-		distance = delta_x; //Ñ¡È¡»ù±¾ÔöÁ¿×ø±êÖá
+		distance = delta_x; //é€‰å–åŸºæœ¬å¢é‡åæ ‡è½´
 	else
 		distance = delta_y;
-	for(t = 0; t <= distance + 1; t++ ) //»­ÏßÊä³ö
+	for(t = 0; t <= distance + 1; t++ ) //ç”»çº¿è¾“å‡º
 	{
-		OS_Point_Draw(uRow, uCol, color); //»­µã
+		OS_Point_Draw(uRow, uCol, color); //ç”»ç‚¹
 		xerr += delta_x ;
 		yerr += delta_y ;
 		if(xerr > distance)
@@ -311,13 +311,13 @@ int OS_Line_Draw(u16 x1, u16 y1, u16 x2, u16 y2, u16 color)
 
 /** ----------------------------------------------------------------------------
     @FunctionName  : OS_Circle_Draw()
-    @Description   : »­Ô²
+    @Description   : ç”»åœ†
     @Data          : 2016/3/22
     @Explain
     -------------------------------------------------------------------------------
-    (x,y)		:ÖĞĞÄµã
-    r			:Ô²µÄ°ë¾¶
-    size		:ÏßÌõµÄ¿í¶È  	0,±íÊ¾ÊµĞÄ
+    (x,y)		:ä¸­å¿ƒç‚¹
+    r			:åœ†çš„åŠå¾„
+    size		:çº¿æ¡çš„å®½åº¦  	0,è¡¨ç¤ºå®å¿ƒ
     ------------------------------------------------------------------------------*/
 int OS_Circle_Draw(u16 x, u16 y, u8 r, u8 size, u16 color)
 {
@@ -337,12 +337,12 @@ int OS_Circle_Draw(u16 x, u16 y, u8 r, u8 size, u16 color)
 
 /** ----------------------------------------------------------------------------
     @FunctionName  : OS_Rect_Draw()
-    @Description   : »­¾ØĞÎ
+    @Description   : ç”»çŸ©å½¢
     @Data          : 2016/3/22
     @Explain
     -------------------------------------------------------------------------------
-    x1,y1,x2,y2 £º¾ØĞÎÁ½¶Ô½Ç×ø±ê
-    size		£ºÏßÌõ¿í¶È   0,±íÊ¾ÊµĞÄ
+    x1,y1,x2,y2 ï¼šçŸ©å½¢ä¸¤å¯¹è§’åæ ‡
+    size		ï¼šçº¿æ¡å®½åº¦   0,è¡¨ç¤ºå®å¿ƒ
     ------------------------------------------------------------------------------*/
 int OS_Rect_Draw(u16 x1, u16 y1, u16 x2, u16 y2, u8 size, u16 color)
 {
@@ -368,14 +368,14 @@ int OS_Rect_Draw(u16 x1, u16 y1, u16 x2, u16 y2, u8 size, u16 color)
 
 /** ----------------------------------------------------------------------------
     @FunctionName  : OS_Picture_Draw()
-    @Description   : ÏÔÊ¾Í¼Æ¬
+    @Description   : æ˜¾ç¤ºå›¾ç‰‡
     @Data          : 2016/3/22
     @Explain
     -------------------------------------------------------------------------------
-    RGB565  16Î»Õæ²ÊÏÔÊ¾
-    mode :  0 ²»¿É·ÅËõ      1 ¿ÉËõ·Å       2 ¿ÉËõ·Å£¬²»ÏÔÊ¾°×É«
-		  3 ¿ÉËõ·Å£¬²»ÏÔÊ¾°×É«,ÇÒ±ä»Ò
-    ´øÍ·Êı¾İ
+    RGB565  16ä½çœŸå½©æ˜¾ç¤º
+    mode :  0 ä¸å¯æ”¾ç¼©      1 å¯ç¼©æ”¾       2 å¯ç¼©æ”¾ï¼Œä¸æ˜¾ç¤ºç™½è‰²
+		  3 å¯ç¼©æ”¾ï¼Œä¸æ˜¾ç¤ºç™½è‰²,ä¸”å˜ç°
+    å¸¦å¤´æ•°æ®
     ------------------------------------------------------------------------------*/
 int OS_Picture_Draw(u16 x1, u16 y1, u16 x2, u16 y2, u8 mode, const u8 *pic)
 {
@@ -396,7 +396,7 @@ int OS_Picture_Draw(u16 x1, u16 y1, u16 x2, u16 y2, u8 mode, const u8 *pic)
 					if((u16)(y + y1) <= y2)
 					{
 						p_color = pic[x + 6 + y * len_x * 2] << 8 | pic[(x + 7) + y * len_x * 2];
-						LCD_SetCursor(x / 2 + x1, y + y1); //ÉèÖÃ¹â±êÎ»ÖÃ
+						LCD_SetCursor(x / 2 + x1, y + y1); //è®¾ç½®å…‰æ ‡ä½ç½®
 						LCD_WriteRAM_Prepare();
 						LCD_WriteRAM(p_color);
 					}
@@ -417,7 +417,7 @@ int OS_Picture_Draw(u16 x1, u16 y1, u16 x2, u16 y2, u8 mode, const u8 *pic)
 					if((u16)(y * density_y + y1) <= y2)
 					{
 						p_color = pic[x + 6 + y * len_x * 2] << 8 | pic[(x + 7) + y * len_x * 2];
-						LCD_SetCursor((x / 2)*density_x + x1, y * density_y + y1); //ÉèÖÃ¹â±êÎ»ÖÃ
+						LCD_SetCursor((x / 2)*density_x + x1, y * density_y + y1); //è®¾ç½®å…‰æ ‡ä½ç½®
 						LCD_WriteRAM_Prepare();
 						LCD_WriteRAM(p_color);
 					}
@@ -438,9 +438,9 @@ int OS_Picture_Draw(u16 x1, u16 y1, u16 x2, u16 y2, u8 mode, const u8 *pic)
 					if((u16)(y * density_y + y1) <= y2)
 					{
 						p_color = pic[x + 6 + y * len_x * 2] << 8 | pic[(x + 7) + y * len_x * 2];
-						if(p_color > 1) //²»ÏÔÊ¾°×É«±³¾°
+						if(p_color > 1) //ä¸æ˜¾ç¤ºç™½è‰²èƒŒæ™¯
 						{
-							LCD_SetCursor((x / 2)*density_x + x1, y * density_y + y1); //ÉèÖÃ¹â±êÎ»ÖÃ
+							LCD_SetCursor((x / 2)*density_x + x1, y * density_y + y1); //è®¾ç½®å…‰æ ‡ä½ç½®
 							LCD_WriteRAM_Prepare();
 							LCD_WriteRAM(p_color);
 						}
@@ -462,14 +462,14 @@ int OS_Picture_Draw(u16 x1, u16 y1, u16 x2, u16 y2, u8 mode, const u8 *pic)
 					if((u16)(y * density_y + y1) <= y2)
 					{
 						p_color = pic[x + 6 + y * len_x * 2] << 8 | pic[(x + 7) + y * len_x * 2];
-						if(p_color > 1) //²»ÏÔÊ¾ºÚÉ«±³¾°
+						if(p_color > 1) //ä¸æ˜¾ç¤ºé»‘è‰²èƒŒæ™¯
 						{
 							p_color = pic[x + 6 + y * len_x * 2] << 8 | pic[(x + 7) + y * len_x * 2];
 							BitRed   = (p_color & (0x1f << 11)) >> 11;
 							BitGreen = (p_color & (0x3f << 5 )) >> 5;
 							BitBlue = p_color & 0x1f;
 							p_color = ((BitRed / 3) << 11) | ((BitGreen / 3) << 5) | (BitBlue / 3);
-							LCD_SetCursor((x / 2)*density_x + x1, y * density_y + y1); //ÉèÖÃ¹â±êÎ»ÖÃ
+							LCD_SetCursor((x / 2)*density_x + x1, y * density_y + y1); //è®¾ç½®å…‰æ ‡ä½ç½®
 							LCD_WriteRAM_Prepare();
 							LCD_WriteRAM(p_color);
 						}
@@ -489,29 +489,29 @@ int OS_Picture_Draw(u16 x1, u16 y1, u16 x2, u16 y2, u8 mode, const u8 *pic)
 
 /** ----------------------------------------------------------------------------
     @FunctionName  : OS_String_Show()
-    @Description   : ´òÓ¡¾ä×Ó
+    @Description   : æ‰“å°å¥å­
     @Data          : 2016/3/22
     @Explain
     -------------------------------------------------------------------------------
-    x,y 		×ø±ê
-    str 		Óï¾äÖ¸Õë
-    size 		×ÖÌå´óĞ¡ 16 24 32
-    mode 		0,ÎŞ±³¾°É«£¬1´ø±³¾°É«
-    return 		0,´òÓ¡Íê³É		-1,´òÓ¡±»Õ¼ÓÃ
+    x,y 		åæ ‡
+    str 		è¯­å¥æŒ‡é’ˆ
+    size 		å­—ä½“å¤§å° 16 24 32
+    mode 		0,æ— èƒŒæ™¯è‰²ï¼Œ1å¸¦èƒŒæ™¯è‰²
+    return 		0,æ‰“å°å®Œæˆ		-1,æ‰“å°è¢«å ç”¨
     ------------------------------------------------------------------------------*/
 int OS_String_Show(u16 x, u16 y, u8 size, u8 mode, char *str)
 {
 	uint16_t x0 = x;
-	uint8_t bHz = 0;   //×Ö·û»òÕßÖĞÎÄ
-	while(*str != 0)		//Êı¾İÎ´½áÊø
+	uint8_t bHz = 0;   //å­—ç¬¦æˆ–è€…ä¸­æ–‡
+	while(*str != 0)		//æ•°æ®æœªç»“æŸ
 	{
 		if(!bHz)
 		{
 			if((signed char)*str < 0)
-				bHz = 1; //ÖĞÎÄ
-			else              //×Ö·û
+				bHz = 1; //ä¸­æ–‡
+			else              //å­—ç¬¦
 			{
-				if(*str == '\n') //»»ĞĞ·ûºÅ
+				if(*str == '\n') //æ¢è¡Œç¬¦å·
 				{
 					y += size;
 					x = x0;
@@ -519,15 +519,15 @@ int OS_String_Show(u16 x, u16 y, u8 size, u8 mode, char *str)
 				}
 				OS_Char_Show(x, y, *str, size, mode);
 				str++;
-				x += size / 2; //×Ö·û,ÎªÈ«×ÖµÄÒ»°ë
+				x += size / 2; //å­—ç¬¦,ä¸ºå…¨å­—çš„ä¸€åŠ
 			}
 		}
-		else //ÖĞÎÄ
+		else //ä¸­æ–‡
 		{
-			bHz = 0; //ÓĞºº×Ö¿â
+			bHz = 0; //æœ‰æ±‰å­—åº“
 			OS_Font_Show(x, y, str, size, mode);
 			str += 2;
-			x += size; //ÏÂÒ»¸öºº×ÖÆ«ÒÆ
+			x += size; //ä¸‹ä¸€ä¸ªæ±‰å­—åç§»
 		}
 	}
 	return 0;
@@ -538,35 +538,35 @@ int OS_String_Show(u16 x, u16 y, u8 size, u8 mode, char *str)
 
 /** ----------------------------------------------------------------------------
     @FunctionName  : OS_Num_Show()
-    @Description   : ¶à¹¦ÄÜ´òÓ¡ÊıÖµ
+    @Description   : å¤šåŠŸèƒ½æ‰“å°æ•°å€¼
     @Data          : 2017/7/12
     @Explain
     -------------------------------------------------------------------------------
-    x,y 		×ø±ê
-    num 		ÊıÖµ
-    size 		×ÖÌå´óĞ¡ 12 16 24 32
-    mode 		0,ÎŞ±³¾°É«£¬1´ø±³¾°É«
+    x,y 		åæ ‡
+    num 		æ•°å€¼
+    size 		å­—ä½“å¤§å° 12 16 24 32
+    mode 		0,æ— èƒŒæ™¯è‰²ï¼Œ1å¸¦èƒŒæ™¯è‰²
     format		--------------------------------
-			%d Ê®½øÖÆÓĞ·ûºÅÕûÊı£¬ÓĞBUG£¬ÇëÓÃ%0.0fÌæ´ú
-			%u Ê®½øÖÆÎŞ·ûºÅÕûÊı
-			%f ¸¡µãÊı	%lf ³¤¸¡µãÊı
-			%s ×Ö·û´®
-			%c µ¥¸ö×Ö·û
-			%p Ö¸ÕëµÄÖµ
-			%e Ö¸ÊıĞÎÊ½µÄ¸¡µãÊı
-			%x,%X ÎŞ·ûºÅÒÔÊ®Áù½øÖÆ±íÊ¾µÄÕûÊı
-			%o ÎŞ·ûºÅÒÔ°Ë½øÖÆ±íÊ¾µÄÕûÊı
-			%g,NULL ×Ô¶¯Ñ¡ÔñºÏÊÊµÄ±íÊ¾·¨
-			%p Êä³öµØÖ··û
+			%d åè¿›åˆ¶æœ‰ç¬¦å·æ•´æ•°ï¼Œæœ‰BUGï¼Œè¯·ç”¨%0.0fæ›¿ä»£
+			%u åè¿›åˆ¶æ— ç¬¦å·æ•´æ•°
+			%f æµ®ç‚¹æ•°	%lf é•¿æµ®ç‚¹æ•°
+			%s å­—ç¬¦ä¸²
+			%c å•ä¸ªå­—ç¬¦
+			%p æŒ‡é’ˆçš„å€¼
+			%e æŒ‡æ•°å½¢å¼çš„æµ®ç‚¹æ•°
+			%x,%X æ— ç¬¦å·ä»¥åå…­è¿›åˆ¶è¡¨ç¤ºçš„æ•´æ•°
+			%o æ— ç¬¦å·ä»¥å…«è¿›åˆ¶è¡¨ç¤ºçš„æ•´æ•°
+			%g,NULL è‡ªåŠ¨é€‰æ‹©åˆé€‚çš„è¡¨ç¤ºæ³•
+			%p è¾“å‡ºåœ°å€ç¬¦
 			--------------------------------
-    return 		0,´òÓ¡Íê³É		-1,´òÓ¡±»Õ¼ÓÃ
-    ×¢£ºformat»¹ÓĞÇÉÃîµÄÓÃ·¨£¬ÀıÈç£º"Ê±¼ä£º%0.0f ms"
+    return 		0,æ‰“å°å®Œæˆ		-1,æ‰“å°è¢«å ç”¨
+    æ³¨ï¼šformatè¿˜æœ‰å·§å¦™çš„ç”¨æ³•ï¼Œä¾‹å¦‚ï¼š"æ—¶é—´ï¼š%0.0f ms"
     ------------------------------------------------------------------------------*/
 int OS_Num_Show(u16 x, u16 y, u8 size, u8 mode, double num, char *format)
 {
 	char temp[100] = {0};
 	if(format == NULL)
-		sprintf(temp, "%g", num); //×Ô¶¯Ñ¡Ôñ¸ñÊ½
+		sprintf(temp, "%g", num); //è‡ªåŠ¨é€‰æ‹©æ ¼å¼
 	else
 		sprintf(temp, format, num);
 	OS_String_Show(x, y, size, mode, temp);
@@ -575,35 +575,35 @@ int OS_Num_Show(u16 x, u16 y, u8 size, u8 mode, double num, char *format)
 
 /** ----------------------------------------------------------------------------
     @FunctionName  : OS_Wave_Draw()
-    @Description   : »­²¨ĞÎ×éºÏº¯Êı
+    @Description   : ç”»æ³¢å½¢ç»„åˆå‡½æ•°
     @Data          : 2017/7/13
     @Explain
     -------------------------------------------------------------------------------
-    Struct_OSC£º--------------------------------
-			u16 x,y;//OSC´°¿ÚµÄÎ»ÖÃ
-			float ZoomWindows;//ÏÔÊ¾´°¿ÚËõ·ÅÁ¿
-			u16 BackColor;//±³¾°ÑÕÉ«
+    Struct_OSCï¼š--------------------------------
+			u16 x,y;//OSCçª—å£çš„ä½ç½®
+			float ZoomWindows;//æ˜¾ç¤ºçª—å£ç¼©æ”¾é‡
+			u16 BackColor;//èƒŒæ™¯é¢œè‰²
 
-			float ShiftX; //ºáÖáÆ«ÒÆÁ¿	1.0ÊÇ±ê×¼µÄ
-			float ShiftY; //×İÖáÆ«ÒÆÁ¿
-			float ZoomX;  //ºáÖáËõ·ÅÁ¿
-			float ZoomY;  //×İÖáËõ·ÅÁ¿
-			u16 LineColor;//ÏßÌõÑÕÉ«
-			u8 LineSize;//ÏßÌõ´ÖÏ¸µÄ³ß´ç
-			u8 Mode;//	OSC_MODE_NORMAL:²»ÏÔÊ¾Ãæ»ı 	OSC_MODE_FFT£ºÏÔÊ¾Ãæ»ı£¨FFTÄ£Ê½£©
-			u16 BuffLenth;//µãÊı
-			u8 BuffFormat;//BuffµÄ¸ñÊ½
+			float ShiftX; //æ¨ªè½´åç§»é‡	1.0æ˜¯æ ‡å‡†çš„
+			float ShiftY; //çºµè½´åç§»é‡
+			float ZoomX;  //æ¨ªè½´ç¼©æ”¾é‡
+			float ZoomY;  //çºµè½´ç¼©æ”¾é‡
+			u16 LineColor;//çº¿æ¡é¢œè‰²
+			u8 LineSize;//çº¿æ¡ç²—ç»†çš„å°ºå¯¸
+			u8 Mode;//	OSC_MODE_NORMAL:ä¸æ˜¾ç¤ºé¢ç§¯ 	OSC_MODE_FFTï¼šæ˜¾ç¤ºé¢ç§¯ï¼ˆFFTæ¨¡å¼ï¼‰
+			u16 BuffLenth;//ç‚¹æ•°
+			u8 BuffFormat;//Buffçš„æ ¼å¼
 			u16 *Buff_u16;
 			u8 *Buff_u8;
 			float *Buff_float;
 			double *Buff_double;
 			--------------------------------
     mode		--------------------------------
-			OSC_MODE_WINDOWS_SHOW	//»­´°¿Ú
-            OSC_MODE_LINE_SHOW		//»­Ïß
+			OSC_MODE_WINDOWS_SHOW	//ç”»çª—å£
+            OSC_MODE_LINE_SHOW		//ç”»çº¿
 			--------------------------------
-    return 		0,´òÓ¡Íê³É		-1,´òÓ¡±»Õ¼ÓÃ	-2,´«²Î´íÎó
-    ×¢Òâ£ºdouble float ĞÍÊı¾İµÄÆğµãÔÚÕıÖĞÑë£»¶øu8 u16 ĞÍÊı¾İµÄÆğµãÔÚµ×¶Ë
+    return 		0,æ‰“å°å®Œæˆ		-1,æ‰“å°è¢«å ç”¨	-2,ä¼ å‚é”™è¯¯
+    æ³¨æ„ï¼šdouble float å‹æ•°æ®çš„èµ·ç‚¹åœ¨æ­£ä¸­å¤®ï¼›è€Œu8 u16 å‹æ•°æ®çš„èµ·ç‚¹åœ¨åº•ç«¯
     ------------------------------------------------------------------------------*/
 int OS_Wave_Windows_Show(Type_OSC *Struct_OSC)
 {
@@ -614,15 +614,15 @@ int OS_Wave_Windows_Show(Type_OSC *Struct_OSC)
 	u8 size = 10 * Struct_OSC->ZoomWindows;
 	u16 i = 0;
 	u16 cnt = 0;
-	/* »­±ß¿ò¼°±³¾° --------------------------------------*/
+	/* ç”»è¾¹æ¡†åŠèƒŒæ™¯ --------------------------------------*/
 	if(size < 1)
 		size = 1;
-	OS_Rect_Draw(x1 + size, y1 + size, x2 - size - 1, y2 - size - 1, 0, Struct_OSC->BackColor); //±³¾°
-	OS_Rect_Draw(x1, y1, x2 - 1, y2 - 1, size, Struct_OSC->WindowsColor); //·½¿ò
-	OS_Line_Draw(x1 + 1, y2, x2, y2 - 1, (Struct_OSC->WindowsColor / 2)); //ÒõÓ°
-	OS_Line_Draw(x2, y1 + 1, x2, y2, (Struct_OSC->WindowsColor / 2)); //ÒõÓ°
-	/* ±ê³ß ---------------------------------------------*/
-	for(i = y1 + size - 1; i < y2 - size; i += size) //YÖá
+	OS_Rect_Draw(x1 + size, y1 + size, x2 - size - 1, y2 - size - 1, 0, Struct_OSC->BackColor); //èƒŒæ™¯
+	OS_Rect_Draw(x1, y1, x2 - 1, y2 - 1, size, Struct_OSC->WindowsColor); //æ–¹æ¡†
+	OS_Line_Draw(x1 + 1, y2, x2, y2 - 1, (Struct_OSC->WindowsColor / 2)); //é˜´å½±
+	OS_Line_Draw(x2, y1 + 1, x2, y2, (Struct_OSC->WindowsColor / 2)); //é˜´å½±
+	/* æ ‡å°º ---------------------------------------------*/
+	for(i = y1 + size - 1; i < y2 - size; i += size) //Yè½´
 	{
 		cnt = (cnt + 1) % 5;
 		if(cnt == 0)
@@ -636,7 +636,7 @@ int OS_Wave_Windows_Show(Type_OSC *Struct_OSC)
 			OS_Line_Draw(x2 - size * 2, i, x2 - size, i, Struct_OSC->WindowsColor);
 		}
 	}
-	for(i = x1 + size - 1; i < x2 - size; i += size) //XÖá
+	for(i = x1 + size - 1; i < x2 - size; i += size) //Xè½´
 	{
 		cnt = (cnt + 1) % 5;
 		if(cnt == 0)
@@ -674,10 +674,10 @@ int OS_Wave_Line_Show(Type_OSC *Struct_OSC)
 	u16 ZeroLine = 0;
 	for(i = 0; i < WD_lenth - 1; i ++)
 	{
-		/* Çå³ıÉÏÒ»´ÎµÄºÛ¼£ ----------------------------------------*/
+		/* æ¸…é™¤ä¸Šä¸€æ¬¡çš„ç—•è¿¹ ----------------------------------------*/
 		if(Struct_OSC ->LastMode != OSC_MODE_ERROR)
 		{
-			if(Struct_OSC->LastBuff[Struct_OSC->LastBuff_Cnt][i + x1] >= y1//·ÀÖ¹Ô½½çÇåÆÁ
+			if(Struct_OSC->LastBuff[Struct_OSC->LastBuff_Cnt][i + x1] >= y1//é˜²æ­¢è¶Šç•Œæ¸…å±
 			        && Struct_OSC->LastBuff[Struct_OSC->LastBuff_Cnt][i + x1 + 1] >= y1
 			        && Struct_OSC->LastBuff[Struct_OSC->LastBuff_Cnt][i + x1] <= y2
 			        && Struct_OSC->LastBuff[Struct_OSC->LastBuff_Cnt][i + x1 + 1] <= y2)
@@ -700,7 +700,7 @@ int OS_Wave_Line_Show(Type_OSC *Struct_OSC)
 						OS_Line_Draw(i + x1, Struct_OSC->LastBuff[Struct_OSC->LastBuff_Cnt][i + x1], i + x1, Struct_OSC->LastZeroLine + 3, Struct_OSC->BackColor);
 					OS_Line_Draw(i + x1, Struct_OSC->LastBuff[Struct_OSC->LastBuff_Cnt][i + x1], i + x1 + 1, Struct_OSC->LastBuff[Struct_OSC->LastBuff_Cnt][i + x1+1], Struct_OSC->BackColor);
 				}
-				if(Struct_OSC->LastZeroLine >= y1 && Struct_OSC->LastZeroLine <= y2)//·ÀÖ¹Ô½½çÇåÆÁ
+				if(Struct_OSC->LastZeroLine >= y1 && Struct_OSC->LastZeroLine <= y2)//é˜²æ­¢è¶Šç•Œæ¸…å±
 				{
 					OS_Point_Draw(i + x1 + 1, Struct_OSC->LastZeroLine + 1, Struct_OSC->BackColor);
 					OS_Point_Draw(i + x1 + 1, Struct_OSC->LastZeroLine + 2, Struct_OSC->BackColor);
@@ -708,7 +708,7 @@ int OS_Wave_Line_Show(Type_OSC *Struct_OSC)
 				}
 			}
 		}
-		/* Êı¾İ×ª»» ------------------------------------------*/
+		/* æ•°æ®è½¬æ¢ ------------------------------------------*/
 		t_x1 = x1 + i / Struct_OSC->ZoomX - Struct_OSC->ShiftX;
 		t_x2 = x1 + (i + 1) / Struct_OSC->ZoomX - Struct_OSC->ShiftX;
 		if((t_x1 < Struct_OSC->BuffLenth) && (t_x2 < Struct_OSC->BuffLenth))
@@ -737,7 +737,7 @@ int OS_Wave_Line_Show(Type_OSC *Struct_OSC)
 				t_y2 = mid_y - Struct_OSC->Buff_double[t_x2] * Struct_OSC->ZoomY - Struct_OSC->ShiftY;
 				ZeroLine = mid_y - Struct_OSC->ShiftY;
 			}
-			/* ·ÀÖ¹»æÍ¼Ô½½ç ------------------------------------------*/
+			/* é˜²æ­¢ç»˜å›¾è¶Šç•Œ ------------------------------------------*/
 			if(t_y1 < y1)
 				t_y1 = y1;
 			else if(t_y1 > y2)
@@ -746,10 +746,10 @@ int OS_Wave_Line_Show(Type_OSC *Struct_OSC)
 				t_y2 = y1;
 			else if(t_y2 > y2)
 				t_y2 = y2;
-			/* Ãè»æÕâ´ÎµÄ²¨ĞÎ ------------------------------------------*/
+			/* æç»˜è¿™æ¬¡çš„æ³¢å½¢ ------------------------------------------*/
 			if(t_x1 != 0 && t_x2 != 0)
 			{
-				if(Struct_OSC->Mode == OSC_MODE_NORMAL)//¿ÕĞÄ
+				if(Struct_OSC->Mode == OSC_MODE_NORMAL)//ç©ºå¿ƒ
 				{
 					for(j = 0; j < Struct_OSC->LineSize; j++)
 					{
@@ -759,7 +759,7 @@ int OS_Wave_Line_Show(Type_OSC *Struct_OSC)
 						OS_Line_Draw(i + x1 - j, t_y1, i + x1 + 1 - j, t_y2, Struct_OSC->LineColor);
 					}
 				}
-				if(Struct_OSC->Mode == OSC_MODE_FFT)//´øÃæ»ı
+				if(Struct_OSC->Mode == OSC_MODE_FFT)//å¸¦é¢ç§¯
 				{
 					if(t_y1 < ZeroLine)
 						OS_Line_Draw(i + x1, t_y1, i + x1, ZeroLine + 1, Struct_OSC->LineColor);
@@ -770,11 +770,11 @@ int OS_Wave_Line_Show(Type_OSC *Struct_OSC)
 			}
 			if((ZeroLine >= y1 && ZeroLine <= y2))
 			{
-				OS_Point_Draw(i + x1 + 1, ZeroLine + 1, ~BLACK);//ÁãµãÏß
+				OS_Point_Draw(i + x1 + 1, ZeroLine + 1, ~BLACK);//é›¶ç‚¹çº¿
 				OS_Point_Draw(i + x1 + 1, ZeroLine + 2, BLACK);
 				OS_Point_Draw(i + x1 + 1, ZeroLine + 3, ~BLACK);
 			}
-			/* ¼ÇÂ¼Õâ´Î²¨ĞÎµÄÎ»ÖÃ ---------------------------------*/
+			/* è®°å½•è¿™æ¬¡æ³¢å½¢çš„ä½ç½® ---------------------------------*/
 			if(i == 0)
 				Struct_OSC->LastBuff[(Struct_OSC->LastBuff_Cnt + 1) % 2][x1] = t_y1;
 			Struct_OSC->LastBuff[(Struct_OSC->LastBuff_Cnt + 1) % 2][i + x1 + 1] = t_y2;
@@ -783,7 +783,7 @@ int OS_Wave_Line_Show(Type_OSC *Struct_OSC)
 		else
 			Struct_OSC ->LastMode = OSC_MODE_ERROR;
 	}
-	/* ¼ÇÂ¼Õâ´ÎÉèÖÃ²ÎÊı ---------------------------------*/
+	/* è®°å½•è¿™æ¬¡è®¾ç½®å‚æ•° ---------------------------------*/
 	Struct_OSC->LastBuff_Cnt = (Struct_OSC->LastBuff_Cnt + 1) % 2;
 	Struct_OSC->LastLineSize = Struct_OSC->LineSize;
 	Struct_OSC->LastMode = Struct_OSC->Mode;
@@ -815,7 +815,7 @@ int OS_Wave_Draw(Type_OSC *Struct_OSC, u8 mode)
 }
 
 
-/*******************************(C) COPYRIGHT 2016 Wind£¨Ğ»ÓñÉì£©*********************************/
+/*******************************(C) COPYRIGHT 2016 Windï¼ˆè°¢ç‰ä¼¸ï¼‰*********************************/
 
 
 

@@ -38,26 +38,30 @@ _01_App\User.c(166): warning:  #177-D: variable "count"  was declared but never 
         uint8_t count;
 _01_App\User.c(210): warning:  #177-D: variable "count"  was declared but never referenced
         uint8_t count;
-_01_App\User.c(350): warning:  #1035-D: single-precision operand implicitly converted to double-precision
+_01_App\User.c(352): warning:  #1035-D: single-precision operand implicitly converted to double-precision
                         if(ADCData[i]>max*0.8)
-_01_App\User.c(356): warning:  #1035-D: single-precision operand implicitly converted to double-precision
+_01_App\User.c(358): warning:  #1035-D: single-precision operand implicitly converted to double-precision
                 max=(max/4095.0)*3.3;
-_01_App\User.c(357): warning:  #1035-D: single-precision operand implicitly converted to double-precision
+_01_App\User.c(359): warning:  #1035-D: single-precision operand implicitly converted to double-precision
                 min=(min/4095.0)*3.3;
-_01_App\User.c(373): warning:  #1035-D: single-precision operand implicitly converted to double-precision
-                        Show_Val(4,(high*1.0)/((high+low)*1.0),"%0.3f");                                        //最大值                
-_01_App\User.c(373): warning:  #1035-D: single-precision operand implicitly converted to double-precision
-                        Show_Val(4,(high*1.0)/((high+low)*1.0),"%0.3f");                                        //最大值                
-_01_App\User.c(460): warning:  #188-D: enumerated type mixed with another type
-                                setDDS(VVOL,(uint32_t)FREQ*2,50,waVE,SQUAREWAVE);
-_01_App\User.c(483): warning:  #188-D: enumerated type mixed with another type
-                                setDDS(VVOL,(uint32_t)FREQ*2,50,waVE,SQUAREWAVE);
-_01_App\User.c(444): warning:  #177-D: variable "Dutyy"  was declared but never referenced
-        float Dutyy=0,VVOL=2.0;
-_01_App\User.c: 13 warnings, 0 errors
+_01_App\User.c(375): warning:  #1035-D: single-precision operand implicitly converted to double-precision
+                        Show_Val(5,(high*1.0)/((high+low)*1.0),"%0.3f");                                        //最大值                
+_01_App\User.c(375): warning:  #1035-D: single-precision operand implicitly converted to double-precision
+                        Show_Val(5,(high*1.0)/((high+low)*1.0),"%0.3f");                                        //最大值                
+_01_App\User.c(614): warning:  #1035-D: single-precision operand implicitly converted to double-precision
+                        if(ADCData[i]>max*0.8)
+_01_App\User.c(620): warning:  #1035-D: single-precision operand implicitly converted to double-precision
+                max=(max/4095.0)*3.3;
+_01_App\User.c(621): warning:  #1035-D: single-precision operand implicitly converted to double-precision
+                min=(min/4095.0)*3.3;
+_01_App\User.c(637): warning:  #1035-D: single-precision operand implicitly converted to double-precision
+                        Show_Val(5,(high*1.0)/((high+low)*1.0),"%0.3f");                                        //最大值                
+_01_App\User.c(637): warning:  #1035-D: single-precision operand implicitly converted to double-precision
+                        Show_Val(5,(high*1.0)/((high+low)*1.0),"%0.3f");                                        //最大值                
+_01_App\User.c: 15 warnings, 0 errors
 linking...
-Program Size: Code=35458 RO-data=42830 RW-data=172 ZI-data=1174460  
-".\Output\_04.axf" - 0 Error(s), 13 Warning(s).
+Program Size: Code=33774 RO-data=42834 RW-data=148 ZI-data=1170436  
+".\Output\_04.axf" - 0 Error(s), 15 Warning(s).
 
 <h2>Collection of Component include folders:</h2>
   d:\keilproject\sboqi_XIAO\毕设示波器最终\RTE
