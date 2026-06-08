@@ -28,6 +28,7 @@ uint8_t FLAG=0;				//为0画波形 为1画频谱
 uint8_t stop=0;				//控制暂停
 uint8_t AUto=0;				//自动调整
 uint16_t buchang=1;		//控制显示步长
+uint16_t disp_count=256;		// 鏄剧ず閲囨牱鐐规暟
 
 
 // 菜单序号变量
@@ -153,7 +154,7 @@ void Disp_Main()
 //	}
 
 			 OS_String_Show( 32 , 96 ,24 , 0 , "KEY1->示波器" );
-			 OS_String_Show( 32 , 96 + 48 ,24 , 0 , "KEY2->信号发生器" );
+			 OS_String_Show( 32 , 96 + 48 ,24 , 0 , "KEY2->频析仪" );
 //			 OS_String_Show( 32 , 96 + 48 * 2 ,24 , 0 ,"峰峰值：" );
 //			 OS_String_Show( 32 , 96 + 48 * 3 ,24 , 0 , "最大值：" );
 //			 OS_String_Show( 32 , 96 + 48 * 4 ,24 , 0 , "最小值：" );
@@ -379,55 +380,22 @@ void MenuHaddler_1()
 
 		
 		//AUTO按键实现
-		if(AUto==1&&Fre<11000)			//小于15000hz可以保证采样率在1.3MHZ之下，超过频率需要减低采样率倍数，改显示步长
+		if(AUto==1)
 		{
-			show_open=1;								//开启显示
-			My_Fs=(Fre*1.0)/4*128;
+			show_open=1;				// 鎵撳紑鏄剧ず
+			My_Fs=Fre*64;				// Fre*64=4鍛ㄦ湡/256閲囨牱, 涓婇檺1.4MHz
 			ADC_TIM3_Init( My_Fs );
 			
 			buchang=1;
+			if(My_Fs > 1400000) My_Fs = 1400000;
+			disp_count = (uint16_t)(My_Fs / Fre * 4);
+			if(disp_count > 250) disp_count = 250;
+			if(disp_count < 40) disp_count = 40;
 			
 			Get_ACVol(Vol1);
 			INDEX=Get_FreSpectrum(Vol1);
-			Fre=My_Fs*1.0/256.0*INDEX;	
+			Fre=My_Fs*1.0/256.0*INDEX;
 		}
-		else if(AUto==1&&Fre>10000&&Fre<15000)
-		{
-			show_open=1;								//开启显示
-			My_Fs=(Fre*1.0)/4*256;
-			ADC_TIM3_Init( My_Fs );
-			
-			buchang=1;									//改变显示 步长为原来的 四倍
-			
-			Get_ACVol(Vol1);
-			INDEX=Get_FreSpectrum(Vol1);
-			Fre=My_Fs*1.0/256.0*INDEX;	
-		}
-		else if(AUto==1&&Fre>15000&&Fre<60000)
-		{
-			show_open=1;								//开启显示
-			My_Fs=(Fre*1.0)/4*32;
-			ADC_TIM3_Init( My_Fs );
-			
-			buchang=4;									//改变显示 步长为原来的 四倍
-			
-			Get_ACVol(Vol1);
-			INDEX=Get_FreSpectrum(Vol1);
-			Fre=My_Fs*1.0/256.0*INDEX;	
-		}
-		else if(AUto==1&&Fre>59000)
-		{
-			show_open=1;								//开启显示
-			My_Fs=1300000;							//采样率到最高
-			ADC_TIM3_Init( My_Fs );
-			
-			buchang=4;									//改变显示 步长为原来的 四倍
-			
-			Get_ACVol(Vol1);
-			INDEX=Get_FreSpectrum(Vol1);
-			Fre=My_Fs*1.0/256.0*INDEX;	
-		}
-		
 		if(AUto==0)
 			buchang=1;									//恢复正常步长
 
@@ -641,55 +609,22 @@ void MenuHaddler_2()
 
 		
 		//AUTO按键实现
-		if(AUto==1&&Fre<11000)			//小于15000hz可以保证采样率在1.3MHZ之下，超过频率需要减低采样率倍数，改显示步长
+		if(AUto==1)
 		{
-			show_open=1;								//开启显示
-			My_Fs=(Fre*1.0)/4*128;
+			show_open=1;				// 鎵撳紑鏄剧ず
+			My_Fs=Fre*64;				// Fre*64=4鍛ㄦ湡/256閲囨牱, 涓婇檺1.4MHz
 			ADC_TIM3_Init( My_Fs );
 			
 			buchang=1;
+			if(My_Fs > 1400000) My_Fs = 1400000;
+			disp_count = (uint16_t)(My_Fs / Fre * 4);
+			if(disp_count > 250) disp_count = 250;
+			if(disp_count < 40) disp_count = 40;
 			
 			Get_ACVol(Vol1);
 			INDEX=Get_FreSpectrum(Vol1);
-			Fre=My_Fs*1.0/256.0*INDEX;	
+			Fre=My_Fs*1.0/256.0*INDEX;
 		}
-		else if(AUto==1&&Fre>10000&&Fre<15000)
-		{
-			show_open=1;								//开启显示
-			My_Fs=(Fre*1.0)/4*256;
-			ADC_TIM3_Init( My_Fs );
-			
-			buchang=1;									//改变显示 步长为原来的 四倍
-			
-			Get_ACVol(Vol1);
-			INDEX=Get_FreSpectrum(Vol1);
-			Fre=My_Fs*1.0/256.0*INDEX;	
-		}
-		else if(AUto==1&&Fre>15000&&Fre<60000)
-		{
-			show_open=1;								//开启显示
-			My_Fs=(Fre*1.0)/4*32;
-			ADC_TIM3_Init( My_Fs );
-			
-			buchang=4;									//改变显示 步长为原来的 四倍
-			
-			Get_ACVol(Vol1);
-			INDEX=Get_FreSpectrum(Vol1);
-			Fre=My_Fs*1.0/256.0*INDEX;	
-		}
-		else if(AUto==1&&Fre>59000)
-		{
-			show_open=1;								//开启显示
-			My_Fs=1300000;							//采样率到最高
-			ADC_TIM3_Init( My_Fs );
-			
-			buchang=4;									//改变显示 步长为原来的 四倍
-			
-			Get_ACVol(Vol1);
-			INDEX=Get_FreSpectrum(Vol1);
-			Fre=My_Fs*1.0/256.0*INDEX;	
-		}
-		
 		if(AUto==0)
 			buchang=1;									//恢复正常步长
 

@@ -20,6 +20,7 @@
 
 // ADC²ÉÑùÐòÁÐ
 extern uint32_t ADCData[];
+extern uint16_t disp_count;
 
 /* ***************************** Function Declaration Part  *****************************/
 

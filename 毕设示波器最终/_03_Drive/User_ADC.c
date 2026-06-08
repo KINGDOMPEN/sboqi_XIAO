@@ -106,7 +106,7 @@ void ADC_Mode_Independent_Init()
 	ADC_Init( ADC1 , &ADC_InitStruct );
 	
 	// 配置ADC1规则通道组
-	ADC_RegularChannelConfig( ADC1 , ADC_Channel_1 , 1 , ADC_SampleTime_15Cycles );
+	ADC_RegularChannelConfig( ADC1 , ADC_Channel_1 , 1 , ADC_SampleTime_3Cycles );
 	
 	// 允许在最后一次ADC转换后发出DMA请求
 	ADC_DMARequestAfterLastTransferCmd( ADC1 , ENABLE );
@@ -150,8 +150,8 @@ void ADC_DualMode_RegSimult_Init()
 	ADC_Init( ADC2 , &ADC_InitStruct );
 	
 	// Configure ADC Channel
-	ADC_RegularChannelConfig( ADC1 , ADC_Channel_1 , 1 , ADC_SampleTime_15Cycles );
-	ADC_RegularChannelConfig( ADC2 , ADC_Channel_2 , 1 , ADC_SampleTime_15Cycles );
+	ADC_RegularChannelConfig( ADC1 , ADC_Channel_1 , 1 , ADC_SampleTime_3Cycles );
+	ADC_RegularChannelConfig( ADC2 , ADC_Channel_2 , 1 , ADC_SampleTime_3Cycles );
 	
 	ADC_DMARequestAfterLastTransferCmd( ADC1 , ENABLE );
 	ADC_DMARequestAfterLastTransferCmd( ADC2 , ENABLE );
@@ -305,6 +305,7 @@ float Set_SamplingFre( float fs )
 	
 	TIM_Cmd(TIM3 , DISABLE);						// 关闭定时器
 	
+	if(fs > 1400000) fs = 1400000;						// ADC上限: 21MHz/(3+12)=1.4MHz
 	do																	// 循环查找满足条件的PSC和ARR值
 	{
 		arr = 84000000 / (fs * psc);
@@ -329,6 +330,11 @@ float Set_SamplingFre( float fs )
 void DMA2_Stream0_IRQHandler()
 {
 	int i=0;
+	uint16_t npts;
+	float fa, fb, fmid;
+	uint16_t x0, x1, x2;
+	uint16_t y0, y1, y2;
+	uint16_t x_clear;
 	DMA_ClearFlag( DMA2_Stream0 , DMA_FLAG_TCIF0 );//清除标志位
 
 		//画点过程需要失能，使能在获取交流电压中使能
@@ -336,20 +342,43 @@ void DMA2_Stream0_IRQHandler()
 
 	if(FLAG==0&&show_open==1&&stop==0)
 	{
+		npts = disp_count;
+		if(npts > 250) npts = 250;
+		if(npts < 40) npts = 40;
 
-		
-//		for(i=5;i<254;i++)//x:270-750  y:100(上)-400（下）
-//		{
-//			LCD_Appoint_Clear( 270+(i+2)*2 ,100 , 270+(i+3)*2 , 405 ,Black );//清屏
-//			LCD_DrawuniLine( 270+i*2 ,300-((float)(ADCData[i])/4096.0)*300+100 , 270+2*(i+1) , 300-((float)(ADCData[i+1])/4096.0)*300+100  );
-//		}
-		for(i=2;i<125*1.0/buchang;i++)//x:270-750  y:100(上)-400（下）
+		// Integer pixel mapping: point k -> x=250 + k*550/(npts-1)
+		// Draws newest data at right edge(x=800), oldest at left(x=250)
+		for(i = 0; i < npts - 1; i++)
 		{
-			LCD_Appoint_Clear( 250+(i+1)*4*buchang ,100 , 250+(i+2)*4*buchang , 405 ,Black );//清屏
-			LCD_DrawuniLine( 250+i*4*buchang ,300-((float)(ADCData[i])/4096.0)*300+100 , 250+4*buchang*(i+1) , 300-((float)(ADCData[i+1])/4096.0)*300+100  );
+			// Raw ADC values (masked to 12-bit)
+			fa = (float)(ADCData[i] & 0x0000FFFF);
+			fb = (float)(ADCData[i + 1] & 0x0000FFFF);
+			fmid = (fa + fb) * 0.5f;
+
+			// Integer math: exact pixel mapping to [250, 800]
+			x0 = 250 + (uint16_t)(((uint32_t)i * 550ul) / (uint32_t)(npts - 1));
+			x1 = 250 + (uint16_t)(((uint32_t)(i * 2 + 1) * 275ul) / (uint32_t)(npts - 1));
+			x2 = 250 + (uint16_t)(((uint32_t)(i + 1) * 550ul) / (uint32_t)(npts - 1));
+
+			y0 = (uint16_t)(300.0f - (fa / 4096.0f) * 300.0f + 100.0f);
+			y1 = (uint16_t)(300.0f - (fmid / 4096.0f) * 300.0f + 100.0f);
+			y2 = (uint16_t)(300.0f - (fb / 4096.0f) * 300.0f + 100.0f);
+
+			// Clear ahead (sliding window)
+			if(i < npts - 2)
+			{
+				x_clear = 250 + (uint16_t)(((uint32_t)(i + 2) * 550ul) / (uint32_t)(npts - 1));
+				if(x_clear > x2) LCD_Appoint_Clear(x2, 90, x_clear, 415, Black);
+			}
+
+			// Draw 2x midpoint interpolation
+			if(x1 > x0) LCD_DrawuniLine(x0, y0, x1, y1);
+			if(x2 > x1) LCD_DrawuniLine(x1, y1, x2, y2);
 		}
-	
-		LCD_Appoint_Clear( 255 ,100 , 310 , 405 ,Black );//清屏
+
+		// Clear left edge residual (old waveform tail)
+		x0 = 250 + (uint16_t)(550ul / (uint32_t)(npts - 1));
+		if(x0 > 255) LCD_Appoint_Clear(255, 90, x0, 415, Black);
 	}
 	else if(FLAG==1&&show_open==1&&stop==0)
 	{
