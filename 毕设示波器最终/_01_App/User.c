@@ -36,6 +36,37 @@ uint8_t MenuSign = 0;
 uint8_t show_open=0;
 	
 uint32_t My_Fs=256000;
+static float g_spectrum_temp[ADCDataLength / 2];
+
+static float g_hanning_window[ADCDataLength];
+static uint8_t g_hanning_ready = 0;
+
+static void Spectrum_InitHanningWindow(void)
+{
+	uint16_t count;
+	float phase;
+	
+	if( g_hanning_ready != 0 )
+		return;
+	
+	if( ADCDataLength <= 1 )
+	{
+		g_hanning_window[0] = 1.0f;
+		g_hanning_ready = 1;
+		return;
+	}
+	
+	for( count = 0 ; count < ADCDataLength ; count ++ )
+	{
+		phase = 2.0f * PI * count / ADCDataLength;
+		g_hanning_window[count] = 0.35875f
+														- 0.48829f * (float)cos( phase )
+														+ 0.14128f * (float)cos( 2.0f * phase )
+														- 0.01168f * (float)cos( 3.0f * phase );
+	}
+	
+	g_hanning_ready = 1;
+}
 
 //uint32_t IC_GetDuty(void);
 //void IC_Init(void);
@@ -740,11 +771,19 @@ uint16_t Get_FreSpectrum( float vol_data[ADCDataLength])//
 	uint16_t count , index = 0;		// 计数器；基波频点下标
 	complex data[ADCDataLength];	// 复数数据组
 	float vpp_max = 0;						// 最大幅值
+	float mean_value = 0.0f;
+	float noise_floor = 0.0f;
 	
-	// 将电压数据转化为复数
+	Spectrum_InitHanningWindow();
+	
+	for( count = 0 ; count < ADCDataLength ; count ++ )
+		mean_value += vol_data[count];
+	mean_value /= ADCDataLength;
+	
+	// 频谱分析前乘强旁瓣抑制窗，进一步减小低频方波等信号的频谱泄露
 	for( count = 0 ; count < ADCDataLength ; count ++ )	
 	{
-		data[count].real = vol_data[count];	// 实部为电压值
+		data[count].real = ( vol_data[count] - mean_value ) * g_hanning_window[count];	// 实部为电压值
 		data[count].imag = 0;								// 虚部为0
 	}
 	
@@ -765,6 +804,27 @@ uint16_t Get_FreSpectrum( float vol_data[ADCDataLength])//
 	for( count = 1 ; count < ADCDataLength / 2 ; count ++ )
 		vol_data[count] = vol_data[count] / ADCDataLength * 4;	// 对应频点模值除以采样点数乘以4得到幅值
 	
+	// 两遍加权平滑频谱，进一步抑制离散小凸起
+	g_spectrum_temp[0] = vol_data[0];
+	g_spectrum_temp[1] = vol_data[1];
+	for( count = 2 ; count < ADCDataLength / 2 - 2 ; count ++ )
+		g_spectrum_temp[count] = ( vol_data[count - 2] + 2.0f * vol_data[count - 1] + 4.0f * vol_data[count] + 2.0f * vol_data[count + 1] + vol_data[count + 2] ) * 0.1f;
+	g_spectrum_temp[ADCDataLength / 2 - 2] = vol_data[ADCDataLength / 2 - 2];
+	g_spectrum_temp[ADCDataLength / 2 - 1] = vol_data[ADCDataLength / 2 - 1];
+	
+	for( count = 0 ; count < ADCDataLength / 2 ; count ++ )
+		vol_data[count] = g_spectrum_temp[count];
+	
+	g_spectrum_temp[0] = vol_data[0];
+	g_spectrum_temp[1] = vol_data[1];
+	for( count = 2 ; count < ADCDataLength / 2 - 2 ; count ++ )
+		g_spectrum_temp[count] = ( vol_data[count - 2] + 2.0f * vol_data[count - 1] + 4.0f * vol_data[count] + 2.0f * vol_data[count + 1] + vol_data[count + 2] ) * 0.1f;
+	g_spectrum_temp[ADCDataLength / 2 - 2] = vol_data[ADCDataLength / 2 - 2];
+	g_spectrum_temp[ADCDataLength / 2 - 1] = vol_data[ADCDataLength / 2 - 1];
+	
+	for( count = 0 ; count < ADCDataLength / 2 ; count ++ )
+		vol_data[count] = g_spectrum_temp[count];
+	
 	// 寻找基波频点(除直流外幅值最大的频率点)		保留最大值和索引
 	for( count = 1 ; count < ADCDataLength / 2 ; count ++ )
 	{
@@ -773,6 +833,13 @@ uint16_t Get_FreSpectrum( float vol_data[ADCDataLength])//
 			vpp_max = vol_data[count];
 			index = count;
 		}
+	}
+	
+	noise_floor = vpp_max * 0.06f;
+	for( count = 1 ; count < ADCDataLength / 2 ; count ++ )
+	{
+		if( vol_data[count] < noise_floor )
+			vol_data[count] = 0.0f;
 	}
 	
 	return index;
@@ -917,10 +984,5 @@ float PS2_ReadNum( float num )
 
 
 /* ***************************** 						END 	   	     	*****************************/
-
-
-
-
-
 
 
