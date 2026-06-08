@@ -290,6 +290,16 @@ void MenuHaddler_1()
 		Get_ACVol(Vol1);
 		INDEX=Get_FreSpectrum(Vol1);	//FFT
 		Fre=My_Fs*1.0/256.0*INDEX;		//第一次粗测测得频率
+
+			// Low-freq: 256K coarse <2KHz unreliable, redo at 10K
+			if(Fre <= 2000)
+			{
+				My_Fs = 10000;
+				ADC_TIM3_Init( My_Fs );
+				Get_ACVol(Vol1);
+				INDEX = Get_FreSpectrum(Vol1);
+				Fre = My_Fs * 1.0 / 256.0 * INDEX;
+			}
 		
 		
 		if(AUto==0)		//非auto模式 画出细测波形
@@ -317,6 +327,14 @@ void MenuHaddler_1()
 			ADC_TIM3_Init( My_Fs );	
 		}
 		
+
+			// Update disp_count for non-AUTO display (~4 cycles)
+			if(AUto == 0 && Fre > 0)
+			{
+				disp_count = (uint16_t)(My_Fs / Fre * 4);
+				if(disp_count > 250) disp_count = 250;
+				if(disp_count < 40) disp_count = 40;
+			}
 		Get_ACVol(Vol1);
 		INDEX=Get_FreSpectrum(Vol1);	//FFT
 		Fre=My_Fs*1.0/256.0*INDEX;		//细测得频率
@@ -397,7 +415,15 @@ void MenuHaddler_1()
 			Fre=My_Fs*1.0/256.0*INDEX;
 		}
 		if(AUto==0)
-			buchang=1;									//恢复正常步长
+		{
+			buchang=1;
+			if(Fre > 0)
+			{
+				disp_count = (uint16_t)(My_Fs / Fre * 4);
+				if(disp_count > 250) disp_count = 250;
+				if(disp_count < 40) disp_count = 40;
+			}
+		}
 
 
 		
@@ -519,6 +545,16 @@ void MenuHaddler_2()
 		Get_ACVol(Vol1);
 		INDEX=Get_FreSpectrum(Vol1);	//FFT
 		Fre=My_Fs*1.0/256.0*INDEX;		//第一次粗测测得频率
+
+			// Low-freq: 256K coarse <2KHz unreliable, redo at 10K
+			if(Fre <= 2000)
+			{
+				My_Fs = 10000;
+				ADC_TIM3_Init( My_Fs );
+				Get_ACVol(Vol1);
+				INDEX = Get_FreSpectrum(Vol1);
+				Fre = My_Fs * 1.0 / 256.0 * INDEX;
+			}
 		
 		
 		if(AUto==0)		//非auto模式 画出细测波形
@@ -546,6 +582,14 @@ void MenuHaddler_2()
 			ADC_TIM3_Init( My_Fs );	
 		}
 		
+
+			// Update disp_count for non-AUTO display (~4 cycles)
+			if(AUto == 0 && Fre > 0)
+			{
+				disp_count = (uint16_t)(My_Fs / Fre * 4);
+				if(disp_count > 250) disp_count = 250;
+				if(disp_count < 40) disp_count = 40;
+			}
 		Get_ACVol(Vol1);
 		INDEX=Get_FreSpectrum(Vol1);	//FFT
 		Fre=My_Fs*1.0/256.0*INDEX;		//细测得频率
@@ -626,7 +670,15 @@ void MenuHaddler_2()
 			Fre=My_Fs*1.0/256.0*INDEX;
 		}
 		if(AUto==0)
-			buchang=1;									//恢复正常步长
+		{
+			buchang=1;
+			if(Fre > 0)
+			{
+				disp_count = (uint16_t)(My_Fs / Fre * 4);
+				if(disp_count > 250) disp_count = 250;
+				if(disp_count < 40) disp_count = 40;
+			}
+		}
 
 
 		

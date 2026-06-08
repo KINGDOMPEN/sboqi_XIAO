@@ -306,6 +306,7 @@ float Set_SamplingFre( float fs )
 	TIM_Cmd(TIM3 , DISABLE);						// 关闭定时器
 	
 	if(fs > 1400000) fs = 1400000;						// ADC上限: 21MHz/(3+12)=1.4MHz
+	if(fs < 100) fs = 100;									// 最低采样率
 	do																	// 循环查找满足条件的PSC和ARR值
 	{
 		arr = 84000000 / (fs * psc);
